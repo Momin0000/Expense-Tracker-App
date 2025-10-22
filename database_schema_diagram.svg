@@ -1,0 +1,158 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="800" height="500" fill="#f8f9fa"/>
+  
+  <!-- Title -->
+  <text x="400" y="30" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#2c3e50">
+    Expense Tracker Database Schema
+  </text>
+  
+  <!-- Categories Table -->
+  <g id="categories-table">
+    <!-- Table container -->
+    <rect x="100" y="100" width="250" height="200" fill="#3498db" stroke="#2c3e50" stroke-width="2" rx="5"/>
+    
+    <!-- Table header -->
+    <rect x="100" y="100" width="250" height="40" fill="#2980b9" stroke="#2c3e50" stroke-width="2" rx="5"/>
+    <text x="225" y="127" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="white">
+      categories
+    </text>
+    
+    <!-- Primary Key icon -->
+    <text x="115" y="165" font-family="Arial, sans-serif" font-size="14" fill="#f39c12">🔑</text>
+    
+    <!-- Fields -->
+    <text x="140" y="165" font-family="Courier New, monospace" font-size="14" fill="white" font-weight="bold">
+      id
+    </text>
+    <text x="200" y="165" font-family="Arial, sans-serif" font-size="12" fill="#ecf0f1">
+      INT (PK, AI)
+    </text>
+    
+    <text x="115" y="195" font-family="Courier New, monospace" font-size="14" fill="white">
+      name
+    </text>
+    <text x="200" y="195" font-family="Arial, sans-serif" font-size="12" fill="#ecf0f1">
+      VARCHAR(50)
+    </text>
+    
+    <text x="115" y="225" font-family="Courier New, monospace" font-size="14" fill="white">
+      created_at
+    </text>
+    <text x="200" y="225" font-family="Arial, sans-serif" font-size="12" fill="#ecf0f1">
+      TIMESTAMP
+    </text>
+    
+    <!-- Unique constraint indicator -->
+    <text x="115" y="260" font-family="Arial, sans-serif" font-size="11" fill="#f1c40f" font-style="italic">
+      UNIQUE(name)
+    </text>
+  </g>
+  
+  <!-- Expenses Table -->
+  <g id="expenses-table">
+    <!-- Table container -->
+    <rect x="450" y="100" width="280" height="280" fill="#e74c3c" stroke="#2c3e50" stroke-width="2" rx="5"/>
+    
+    <!-- Table header -->
+    <rect x="450" y="100" width="280" height="40" fill="#c0392b" stroke="#2c3e50" stroke-width="2" rx="5"/>
+    <text x="590" y="127" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="white">
+      expenses
+    </text>
+    
+    <!-- Primary Key icon -->
+    <text x="465" y="165" font-family="Arial, sans-serif" font-size="14" fill="#f39c12">🔑</text>
+    
+    <!-- Fields -->
+    <text x="490" y="165" font-family="Courier New, monospace" font-size="14" fill="white" font-weight="bold">
+      id
+    </text>
+    <text x="580" y="165" font-family="Arial, sans-serif" font-size="12" fill="#ecf0f1">
+      INT (PK, AI)
+    </text>
+    
+    <text x="465" y="195" font-family="Courier New, monospace" font-size="14" fill="white">
+      amount
+    </text>
+    <text x="580" y="195" font-family="Arial, sans-serif" font-size="12" fill="#ecf0f1">
+      DECIMAL(10,2)
+    </text>
+    
+    <!-- Foreign Key icon -->
+    <text x="465" y="225" font-family="Arial, sans-serif" font-size="14" fill="#3498db">🔗</text>
+    
+    <text x="490" y="225" font-family="Courier New, monospace" font-size="14" fill="white" font-weight="bold">
+      category_id
+    </text>
+    <text x="580" y="225" font-family="Arial, sans-serif" font-size="12" fill="#ecf0f1">
+      INT (FK)
+    </text>
+    
+    <text x="465" y="255" font-family="Courier New, monospace" font-size="14" fill="white">
+      description
+    </text>
+    <text x="580" y="255" font-family="Arial, sans-serif" font-size="12" fill="#ecf0f1">
+      VARCHAR(255)
+    </text>
+    
+    <text x="465" y="285" font-family="Courier New, monospace" font-size="14" fill="white">
+      expense_date
+    </text>
+    <text x="580" y="285" font-family="Arial, sans-serif" font-size="12" fill="#ecf0f1">
+      DATE
+    </text>
+    
+    <text x="465" y="315" font-family="Courier New, monospace" font-size="14" fill="white">
+      created_at
+    </text>
+    <text x="580" y="315" font-family="Arial, sans-serif" font-size="12" fill="#ecf0f1">
+      TIMESTAMP
+    </text>
+    
+    <!-- Foreign key constraint indicator -->
+    <text x="465" y="355" font-family="Arial, sans-serif" font-size="11" fill="#3498db" font-style="italic">
+      FK: category_id → categories.id
+    </text>
+  </g>
+  
+  <!-- Relationship Line -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#2c3e50" />
+    </marker>
+  </defs>
+  
+  <!-- Connection line from categories.id to expenses.category_id -->
+  <line x1="350" y1="150" x2="450" y2="215" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrowhead)"/>
+  
+  <!-- Relationship label -->
+  <rect x="360" y="165" width="80" height="35" fill="white" stroke="#2c3e50" stroke-width="1" rx="3"/>
+  <text x="400" y="185" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#2c3e50">
+    One-to-Many
+  </text>
+  
+  <!-- Legend -->
+  <g id="legend">
+    <rect x="50" y="400" width="700" height="80" fill="white" stroke="#2c3e50" stroke-width="2" rx="5"/>
+    <text x="400" y="425" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">
+      Legend
+    </text>
+    
+    <text x="70" y="450" font-family="Arial, sans-serif" font-size="12" fill="#2c3e50">
+      🔑 = Primary Key (PK)  |  🔗 = Foreign Key (FK)  |  AI = Auto Increment  |  → = References
+    </text>
+    
+    <text x="70" y="470" font-family="Arial, sans-serif" font-size="11" fill="#7f8c8d" font-style="italic">
+      Relationship: One category can have many expenses. Each expense belongs to exactly one category.
+    </text>
+  </g>
+  
+  <!-- Sample Data Indicators -->
+  <text x="225" y="320" font-family="Arial, sans-serif" font-size="11" fill="#27ae60" font-weight="bold">
+    Example: Food, Transport, Bills
+  </text>
+  
+  <text x="590" y="395" font-family="Arial, sans-serif" font-size="11" fill="#27ae60" font-weight="bold">
+    Example: $25.50, "Lunch", 2024-03-15
+  </text>
+</svg>
